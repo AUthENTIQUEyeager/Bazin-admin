@@ -26,7 +26,7 @@ export const useAuthStore = create<AuthStore>()(
       login: async (email, password) => {
         try {
           const res: any = await api.post('/auth/login', { email, password });
-          if (res.user.role !== 'super_admin') {
+          if (res.user.role !== 'SUPER_ADMIN') {
             set({ error: "Ce compte n'a pas les droits Super Admin." });
             return false;
           }
